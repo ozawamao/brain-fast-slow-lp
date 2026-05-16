@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain for Fast & Slow ｜ 粉末出汁 × 脳状態設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;500;700;900&family=Cormorant+Garamond:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg-2: #15130f;
+    --ink: #f3ece0;
+    --ink-mute: #a8a094;
+    --gold: #c9a96b;
+    --kabuki: #c0392b;
+    --budo: #d4af37;
+    --zen: #4a6670;
+    --line: rgba(243, 236, 224, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    overflow-x: hidden;
+  }
+  .en {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .en-sans { font-family: 'Inter', sans-serif; }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(192, 57, 43, 0.18), transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(74, 102, 112, 0.18), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08), transparent 70%),
+      var(--bg);
+    text-align: center;
+    padding: 80px 32px;
+  }
+  .hero::before {
+    content: '出汁';
+    position: absolute;
+    font-size: 40vw;
+    color: rgba(243, 236, 224, 0.025);
+    font-weight: 900;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero .brand-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .hero .brand-en em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero .tag-jp {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    color: var(--ink-mute);
+    margin-bottom: 60px;
+    letter-spacing: 0.4em;
+  }
+  .hero .lede {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    color: var(--ink);
+    line-height: 2;
+  }
+  .hero .lede strong { color: var(--gold); font-weight: 500; }
+  .scroll-cue {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--ink-mute);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+    50% { transform: translate(-50%, 8px); opacity: 1; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 140px 0;
+    position: relative;
+  }
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .section-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 50px;
+  }
+
+  /* CONCEPT */
+  .concept p {
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+    color: var(--ink);
+    max-width: 720px;
+  }
+  .concept .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: var(--gold);
+    line-height: 1.5;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 60px 0;
+    text-align: center;
+  }
+
+  /* DUAL MODE */
+  .dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 40px;
+  }
+  .dual-card {
+    background: var(--bg-2);
+    padding: 56px 40px;
+  }
+  .dual-card .mode {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .dual-card .mode-jp {
+    color: var(--ink-mute);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 32px;
+  }
+  .dual-card .verb {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .dual-card .verb-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+  }
+  .dual-card ul {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .dual-card li {
+    padding: 6px 0;
+    color: var(--ink-mute);
+    font-size: 0.95rem;
+  }
+  .dual-card li::before {
+    content: '—  ';
+    color: var(--gold);
+  }
+
+  /* THREE PACKS */
+  .packs {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 50%, var(--bg) 100%);
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .pack {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 48px 32px;
+    position: relative;
+    transition: transform 0.6s ease, border-color 0.6s ease;
+  }
+  .pack:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+  }
+  .pack .icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    border-radius: 50%;
+    color: var(--bg);
+  }
+  .pack.fast .icon { background: var(--kabuki); }
+  .pack.mid .icon { background: var(--budo); }
+  .pack.slow .icon { background: var(--zen); }
+
+  .pack .axis {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .pack.fast .axis { color: var(--kabuki); }
+  .pack.mid .axis { color: var(--budo); }
+  .pack.slow .axis { color: var(--zen); }
+
+  .pack h3 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .pack .symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+  .pack p {
+    color: var(--ink-mute);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    line-height: 1.9;
+  }
+  .pack .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .pack .tags span {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+  }
+
+  /* SET */
+  .set-info {
+    margin-top: 60px;
+    padding: 48px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .set-info .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .set-info p { color: var(--ink-mute); }
+
+  /* SCIENCE */
+  .science {
+    background: var(--bg-2);
+  }
+  .science-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 40px;
+  }
+  .science-cell {
+    background: var(--bg-2);
+    padding: 32px 24px;
+  }
+  .science-cell .layer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .science-cell .name {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .science-cell .desc {
+    color: var(--ink-mute);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .science-cell.active { background: rgba(201, 169, 107, 0.08); }
+  .science-cell.active .name { color: var(--gold); }
+
+  /* TARGET */
+  .target-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 760px;
+    margin-top: 40px;
+    font-style: italic;
+  }
+  .target-message span { color: var(--gold); }
+
+  /* CLOSING */
+  .closing {
+    text-align: center;
+    padding: 180px 32px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(201, 169, 107, 0.08), transparent 60%),
+      var(--bg);
+  }
+  .closing .haiku {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 2.4;
+    margin-bottom: 60px;
+    color: var(--ink);
+  }
+  .closing .haiku span { color: var(--gold); }
+  .closing .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    max-width: 580px;
+    margin: 0 auto 60px;
+    line-height: 1.8;
+  }
+  .cta {
+    display: inline-block;
+    padding: 18px 56px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.4em;
+    font-size: 0.95rem;
+    transition: all 0.4s ease;
+  }
+  .cta:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  footer {
+    padding: 40px 32px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    color: var(--ink-mute);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    section { padding: 90px 0; }
+    .dual { grid-template-columns: 1fr; }
+    .pack-grid { grid-template-columns: 1fr; }
+    .science-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="brand-en">Brain for <em>Fast</em> &amp; <em>Slow</em></div>
+    <div class="tag-jp">出 汁 で 脳 を 設 計 す る</div>
+    <p class="lede">
+      味覚を介して、<strong>脳の処理モード</strong>を切り替える。<br>
+      これは食品ではなく、<strong>味覚インターフェース</strong>である。
+    </p>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept">
+  <div class="container">
+    <div class="section-label">CONCEPT</div>
+    <h2 class="section-title">同一成分。<br>入口の速度だけが、すべてを変える。</h2>
+    <p class="section-title-en">— Same molecule. Different gateway. Different mind. —</p>
+
+    <p>ファストフードとスロウフードを分けているのは、栄養でも手間でもない。<strong style="color:var(--gold)">脳に刺激が到達する速度</strong>だ。</p>
+    <p>本プロダクトは、その速度を <em>使う側が</em> 設計できる、世界で唯一の粉末出汁である。</p>
+
+    <div class="quote">
+      “Kani to ignite. Shijimi to settle. Ago to balance.”
+    </div>
+
+    <p>カーネマンの <em>Thinking, Fast and Slow</em> が説いたSystem1 / System2 の切替を、私たちは<strong style="color:var(--gold)">味覚UI</strong>として実装した。薬理ではなく、知覚で。違法ではなく、合法で。</p>
+  </div>
+</section>
+
+<!-- DUAL MODE -->
+<section style="background:var(--bg-2)">
+  <div class="container">
+    <div class="section-label">TWO MODES</div>
+    <h2 class="section-title">舐めるか、溶かすか。</h2>
+    <p class="section-title-en">— Lick it, or steep it. —</p>
+
+    <div class="dual">
+      <div class="dual-card">
+        <div class="mode">FAST</div>
+        <div class="mode-jp">瞬 間 起 動</div>
+        <div class="verb">そのまま舐める / 振りかける</div>
+        <div class="verb-en">Lick directly. Sprinkle raw.</div>
+        <ul>
+          <li>高濃度・瞬間到達</li>
+          <li>直感・反射・判断の起動</li>
+          <li>System 1 — 花火のような脳体験</li>
+        </ul>
+      </div>
+      <div class="dual-card">
+        <div class="mode">SLOW</div>
+        <div class="mode-jp">持 続 浸 透</div>
+        <div class="verb">湯に溶かす / 料理に使う</div>
+        <div class="verb-en">Dissolve in hot water. Cook with it.</div>
+        <ul>
+          <li>低濃度・時間展開</li>
+          <li>内省・記憶・意味解釈</li>
+          <li>System 2 — 星座を読むような脳体験</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE PACKS -->
+<section class="packs">
+  <div class="container">
+    <div class="section-label">THREE FLAVORS · THREE STATES</div>
+    <h2 class="section-title">三つの素材で、三つの脳状態を。</h2>
+    <p class="section-title-en">— Three dashis. Three states of the Japanese mind. —</p>
+
+    <div class="pack-grid">
+      <div class="pack fast">
+        <div class="icon">蟹</div>
+        <div class="axis">↑ UPPER · 覚醒</div>
+        <h3>Kani Dashi</h3>
+        <div class="symbol">— The Kabuki —</div>
+        <p>派手で、濃厚で、祝祭的。香りの立ち上がりが鼻から脳へ直撃し、判断と直感を点火する。歌舞伎の見得のような、外へ爆発するエネルギー。</p>
+        <div class="tags">
+          <span>ズワイガニ殻</span><span>利尻昆布</span><span>香りで効く</span>
+        </div>
+      </div>
+
+      <div class="pack mid">
+        <div class="icon">飛</div>
+        <div class="axis">↔ BALANCE · 均衡</div>
+        <h3>Ago Dashi</h3>
+        <div class="symbol">— The Budō —</div>
+        <p>透明感と芯。穏やかな立ち上がり、時間に溶ける旨味。過剰でも不足でもない調律状態をつくる。静と動を内包する、武道の中心エネルギー。</p>
+        <div class="tags">
+          <span>飛魚（あご）</span><span>真昆布</span><span>持続で整う</span>
+        </div>
+      </div>
+
+      <div class="pack slow">
+        <div class="icon">蜆</div>
+        <div class="axis">↓ DOWNER · 沈静</div>
+        <h3>Shijimi Dashi</h3>
+        <div class="symbol">— The Zen —</div>
+        <p>滋養、回復、静寂。コハク酸の深さが内省と統合の回路を起動する。禅の余白のような、内へ沈潜するエネルギー。</p>
+        <div class="tags">
+          <span>大和シジミ</span><span>コハク酸</span><span>余韻で沈む</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-info">
+      <div class="num">3 × 3</div>
+      <p style="font-size:1rem; color:var(--ink); margin-bottom:8px;">— 9 packs in one box —</p>
+      <p>覚醒で <em>上げ</em>、武道で <em>整え</em>、禅で <em>沈める</em>。<br>三種を巡る往復が、脳のギアを再構築する。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="science">
+  <div class="container">
+    <div class="section-label">DESIGN PHILOSOPHY</div>
+    <h2 class="section-title">薬理ではなく、知覚で。</h2>
+    <p class="section-title-en">— Not pharmacology. Perception. —</p>
+
+    <p style="color:var(--ink-mute); max-width:760px; line-height:2;">
+      脳に作用するものには階層がある。私たちは <strong style="color:var(--gold)">「知覚 × 意味」</strong> のレイヤーだけを設計する。神経回路には触れない。だから合法で、安全で、文化的だ。
+    </p>
+
+    <div class="science-grid">
+      <div class="science-cell">
+        <div class="layer">LAYER 1</div>
+        <div class="name">薬理</div>
+        <div class="desc">受容体に直接作用<br><span class="en">Pharmacological</span></div>
+      </div>
+      <div class="science-cell">
+        <div class="layer">LAYER 2</div>
+        <div class="name">栄養</div>
+        <div class="desc">代謝経路に作用<br><span class="en">Nutritional</span></div>
+      </div>
+      <div class="science-cell active">
+        <div class="layer">LAYER 3 ←</div>
+        <div class="name">知覚</div>
+        <div class="desc">感覚入力を設計<br><span class="en">Perceptual</span></div>
+      </div>
+      <div class="science-cell active">
+        <div class="layer">LAYER 4 ←</div>
+        <div class="name">意味</div>
+        <div class="desc">認知解釈を誘導<br><span class="en">Semantic</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET -->
+<section>
+  <div class="container">
+    <div class="section-label">FOR THE CULTURAL TRAVELER</div>
+    <h2 class="section-title">体験を持ち帰る、<br>新しい日本のスーベニア。</h2>
+    <p class="section-title-en">— A souvenir not of taste, but of state. —</p>
+
+    <div class="target-message">
+      これまでの土産は <span>視覚と味覚</span> の日本だった。<br>
+      私たちが手渡すのは、<span>脳の状態</span> としての日本。<br><br>
+      <strong style="font-style:normal; color:var(--ink); font-family:'Noto Serif JP',serif;">
+        歌舞伎の覚醒、武道の均衡、禅の静寂。
+      </strong>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="container">
+    <div class="haiku">
+      <span>カニで上げ、</span><br>
+      <span>シジミで沈め、</span><br>
+      <span>あごで整える。</span>
+    </div>
+    <p class="signature">
+      We are not exporting flavor.<br>
+      We are packaging three states of the Japanese mind —<br>
+      <em>arousal, balance, and silence.</em>
+    </p>
+    <a href="#" class="cta">RESERVE · 予約する</a>
+  </div>
+</section>
+
+<footer>
+  Brain for Fast & Slow ｜ 粉末出汁による脳状態設計プロダクト
+</footer>
+
+</body>
+</html>
